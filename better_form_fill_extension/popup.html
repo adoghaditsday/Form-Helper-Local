@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Form Helper Local</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div class="brand-row">
+        <img src="assets/F_emblem.png" alt="Form Helper" class="brand-icon" />
+        <div>
+          <h1>Form Helper Local</h1>
+          <p class="subtext">Local-only click-to-fill profile manager</p>
+        </div>
+      </div>
+    </header>
+
+    <div id="statusBanner" class="status-banner hidden"></div>
+
+    <section id="authView" class="panel">
+      <div class="tab-row">
+        <button id="showLoginBtn" class="tab active">Login</button>
+        <button id="showRegisterBtn" class="tab">Register</button>
+      </div>
+
+      <form id="loginForm" class="stack">
+        <label>
+          Username
+          <input type="text" id="loginUsername" autocomplete="off" required />
+        </label>
+        <label>
+          Password
+          <input type="password" id="loginPassword" required />
+        </label>
+        <button type="submit" class="primary-btn">Sign In</button>
+      </form>
+
+      <form id="registerForm" class="stack hidden">
+        <label>
+          New Username
+          <input type="text" id="registerUsername" autocomplete="off" required />
+        </label>
+        <label>
+          New Password
+          <input type="password" id="registerPassword" required />
+        </label>
+        <div class="warning-box">
+          You must remember this login information, it cannot be altered or given back to you.
+        </div>
+        <button type="submit" class="primary-btn">Register Local Account</button>
+      </form>
+    </section>
+
+    <section id="appView" class="hidden">
+      <section class="panel compact">
+        <div class="row between center">
+          <div>
+            <div class="section-title">Signed in as</div>
+            <div id="currentUser" class="value-strong"></div>
+          </div>
+          <button id="logoutBtn" class="ghost-btn">Sign Out</button>
+        </div>
+      </section>
+
+      <section class="panel compact">
+        <div class="row between center">
+          <div>
+            <div class="section-title">Show helper icons on pages</div>
+            <div class="subtext">Displays F_emblem.png next to eligible blank text boxes.</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="showIconsToggle" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>General Information</h2>
+        <div class="grid two-col">
+          <label>First Name<input type="text" id="firstName" /></label>
+          <label>Middle Name<input type="text" id="middleName" /></label>
+          <label>Last Name<input type="text" id="lastName" /></label>
+          <label>Birthday<input type="text" id="birthday" placeholder="MM/DD/YYYY" /></label>
+          <label class="span-2">Address 1<input type="text" id="address1" /></label>
+          <label class="span-2">Address 2<input type="text" id="address2" /></label>
+          <label>City<input type="text" id="city" /></label>
+          <label>State<input type="text" id="state" /></label>
+          <label>ZIP<input type="text" id="zip" /></label>
+          <label>Phone<input type="text" id="phone" /></label>
+          <label class="span-2">Email<input type="text" id="email" /></label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Sensitive Information</h2>
+        <div class="grid two-col">
+          <label>Social Security<input type="text" id="ssn" /></label>
+          <label>Taxpayer ID<input type="text" id="taxpayerId" /></label>
+          <label>Filing Status<input type="text" id="filingStatus" /></label>
+          <label>Dependents<input type="text" id="dependents" /></label>
+          <label class="span-2">Additional Tax Information<textarea id="additionalTaxInfo" rows="3"></textarea></label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Job / Work Information</h2>
+        <div id="jobsContainer"></div>
+      </section>
+
+      <section class="panel compact">
+        <button id="saveProfileBtn" class="primary-btn wide-btn">Save Profile Locally</button>
+      </section>
+    </section>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
